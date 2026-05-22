@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="fafa: marketplace com ofertas em casa, tecnologia, livros, beleza e itens do dia a dia."
+    />
+    <title>fafa | Tudo para hoje, amanhã e depois</title>
+    <link rel="preconnect" href="https://m.media-amazon.com" crossorigin />
+    <link rel="preconnect" href="https://images-na.ssl-images-amazon.com" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+
+    <header class="site-header">
+      <div class="top-shell">
+        <a class="brand" href="#" aria-label="fafa página inicial">
+          <span class="brand-mark">f</span>
+          <span class="brand-word">fafa</span>
+        </a>
+
+        <button class="location-button" type="button">
+          <i data-lucide="map-pin" aria-hidden="true"></i>
+          <span>
+            <small>Entregar em</small>
+            Palhoça 88132
+          </span>
+        </button>
+
+        <form class="search-bar" id="search-form" role="search">
+          <label class="sr-only" for="category-select">Categoria</label>
+          <select id="category-select" name="category">
+            <option value="todos">Todos</option>
+            <option value="eletronicos">Eletrônicos</option>
+            <option value="casa">Casa</option>
+            <option value="livros">Livros</option>
+            <option value="beleza">Beleza</option>
+            <option value="mercado">Mercado</option>
+          </select>
+          <label class="sr-only" for="search-input">Pesquisar na fafa</label>
+          <input id="search-input" type="search" placeholder="Pesquisar na fafa" autocomplete="off" />
+          <button type="submit" aria-label="Pesquisar">
+            <i data-lucide="search" aria-hidden="true"></i>
+          </button>
+        </form>
+
+        <button class="account-button compact-hide" id="account-button" type="button">
+          <span id="account-label">Olá, entre</span>
+          <strong id="account-name">Conta e listas</strong>
+        </button>
+
+        <button class="account-button compact-hide" type="button">
+          <span>Devoluções</span>
+          <strong>e pedidos</strong>
+        </button>
+
+        <button class="cart-button" id="open-cart" type="button" aria-label="Abrir carrinho">
+          <i data-lucide="shopping-cart" aria-hidden="true"></i>
+          <span class="cart-count" id="cart-count">0</span>
+          <strong>Carrinho</strong>
+        </button>
+      </div>
+
+      <nav class="nav-strip" aria-label="Categorias principais">
+        <button type="button" class="menu-button"><i data-lucide="menu" aria-hidden="true"></i> Todos</button>
+        <a href="#ofertas">Ofertas do Dia</a>
+        <a href="#mais-vendidos">Mais Vendidos</a>
+        <a href="#eletronicos">Eletrônicos</a>
+        <a href="#casa">Casa</a>
+        <a href="#livros">Livros</a>
+        <a href="#prime">Prime fafa</a>
+        <a href="#atendimento">Atendimento</a>
+      </nav>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero" aria-label="Destaques da fafa">
+        <div class="hero-slides" id="hero-slides">
+          <article class="hero-slide is-active" data-accent="#f59e0b">
+            <img src="https://m.media-amazon.com/images/I/615SmHMSK0L._SX1500_.jpg" alt="Banner com ofertas coloridas" />
+            <div class="hero-copy">
+              <span>fafa ofertas</span>
+              <h1>Novas ofertas e cupons todos os dias</h1>
+              <p>Achados em tecnologia, casa e mercado com entrega rápida e preços redondos.</p>
+              <a class="primary-link" href="#ofertas">Ver ofertas</a>
+            </div>
+          </article>
+          <article class="hero-slide" data-accent="#0f766e">
+            <img src="https://m.media-amazon.com/images/I/61u9ejgcn2L._SX1500_.jpg" alt="Banner de dispositivo de streaming" />
+            <div class="hero-copy">
+              <span>Entretenimento</span>
+              <h1>Streaming, som e imagem para sua sala</h1>
+              <p>Seleção de eletrônicos para transformar o fim de semana sem complicação.</p>
+              <a class="primary-link" href="#eletronicos">Explorar eletrônicos</a>
+            </div>
+          </article>
+          <article class="hero-slide" data-accent="#e11d48">
+            <img src="https://m.media-amazon.com/images/I/513nmyCb7AL._SX1500_.jpg" alt="Banner de festival de inverno" />
+            <div class="hero-copy">
+              <span>Casa pronta</span>
+              <h1>Conforto para dias frios e casa organizada</h1>
+              <p>Itens para cozinha, quarto, limpeza e pequenos cuidados do cotidiano.</p>
+              <a class="primary-link" href="#casa">Comprar para casa</a>
+            </div>
+          </article>
+        </div>
+        <div class="hero-controls" aria-label="Controle do destaque">
+          <button type="button" id="prev-hero" aria-label="Destaque anterior"><i data-lucide="chevron-left"></i></button>
+          <button type="button" id="next-hero" aria-label="Próximo destaque"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </section>
+
+      <section class="promo-grid" aria-label="Vitrines rápidas">
+        <article class="promo-card">
+          <h2>Ofertas melhores avaliadas</h2>
+          <div class="quad-grid">
+            <img src="https://m.media-amazon.com/images/I/61t-8i2QAoL._AC_SY290_.jpg" alt="Smartphone azul" />
+            <img src="https://m.media-amazon.com/images/I/71gyasP+iPL._AC_SY290_.jpg" alt="Smart TV" />
+            <img src="https://m.media-amazon.com/images/I/51olNZRjn+L._AC_SY200_.jpg" alt="Headphone sem fio" />
+            <img src="https://m.media-amazon.com/images/I/61FuIlOh2GL._AC_SY200_.jpg" alt="Produto de limpeza" />
+          </div>
+          <a href="#ofertas">Comprar agora</a>
+        </article>
+        <article class="promo-card">
+          <h2>Eletrônicos com frete grátis</h2>
+          <div class="quad-grid labeled">
+            <span><img src="https://images-na.ssl-images-amazon.com/images/G/32/SHOPEX/RBS_BR_2026/EVERGREENQ2_26/LOW_186x116_DeskQuadCard_Q2.26_CrossCE_notebook_1._SY116_CB785321795_.jpg" alt="Notebook" />Computadores</span>
+            <span><img src="https://images-na.ssl-images-amazon.com/images/G/32/SHOPEX/RBS_BR_2026/EVERGREENQ2_26/LOW_186x116_DeskQuadCard_Q2.26_CrossCE_TV_2._SY116_CB785321795_.jpg" alt="TV" />TVs</span>
+            <span><img src="https://images-na.ssl-images-amazon.com/images/G/32/SHOPEX/RBS_BR_2026/EVERGREENQ2_26/LOW_186x116_DeskQuadCard_Q2.26_CrossCE_fone_3._SY116_CB785321795_.jpg" alt="Fones de ouvido" />Áudio</span>
+            <span><img src="https://images-na.ssl-images-amazon.com/images/G/32/SHOPEX/RBS_BR_2026/EVERGREENQ2_26/LOW_186x116_DeskQuadCard_Q2.26_CrossCE_celular_4._SY116_CB785321795_.jpg" alt="Celular" />Celulares</span>
+          </div>
+          <a href="#eletronicos">Ver tecnologia</a>
+        </article>
+        <article class="promo-card">
+          <h2>Agora em casa</h2>
+          <div class="quad-grid">
+            <img src="https://m.media-amazon.com/images/I/71cHvPHeE7L._AC_SY200_.jpg" alt="Detergente para lava louças" />
+            <img src="https://m.media-amazon.com/images/I/61IBqIImbpL._AC_SY200_.jpg" alt="Limpador perfumado" />
+            <img src="https://m.media-amazon.com/images/I/71z-3rqPaUL._AC_SY200_.jpg" alt="Mop giratório" />
+            <img src="https://m.media-amazon.com/images/I/61i1yPAlVLL._AC_SY200_.jpg" alt="Lâmpada inteligente" />
+          </div>
+          <a href="#casa">Organizar a casa</a>
+        </article>
+        <article class="signin-card" id="prime">
+          <h2>Faça login para uma experiência fafa melhor</h2>
+          <p>Receba recomendações, acompanhe pedidos e salve seus favoritos.</p>
+          <button type="button" id="signin-card-button">Entrar com minha conta</button>
+          <img src="https://m.media-amazon.com/images/I/412RWxKFt8L._AC_SY200_.jpg" alt="Smartphone em destaque" />
+        </article>
+      </section>
+
+      <section class="section-shell" id="ofertas">
+        <span class="anchor-target" id="eletronicos" aria-hidden="true"></span>
+        <span class="anchor-target" id="livros" aria-hidden="true"></span>
+        <div class="section-heading">
+          <div>
+            <span>Vitrine principal</span>
+            <h2>Ofertas fafa para comprar hoje</h2>
+          </div>
+          <div class="filter-chips" id="filter-chips" aria-label="Filtrar produtos por categoria">
+            <button type="button" class="is-active" data-filter="todos">Todos</button>
+            <button type="button" data-filter="eletronicos">Eletrônicos</button>
+            <button type="button" data-filter="casa">Casa</button>
+            <button type="button" data-filter="livros">Livros</button>
+            <button type="button" data-filter="beleza">Beleza</button>
+          </div>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+      </section>
+
+      <section class="section-shell compact-section" id="mais-vendidos">
+        <div class="section-heading">
+          <div>
+            <span>Mais vendidos</span>
+            <h2>Produtos que estão saindo rápido</h2>
+          </div>
+          <div class="carousel-actions">
+            <button type="button" class="scroll-btn" data-target="best-row" data-direction="-1" aria-label="Voltar produtos">
+              <i data-lucide="chevron-left"></i>
+            </button>
+            <button type="button" class="scroll-btn" data-target="best-row" data-direction="1" aria-label="Avançar produtos">
+              <i data-lucide="chevron-right"></i>
+            </button>
+          </div>
+        </div>
+        <div class="product-row" id="best-row"></div>
+      </section>
+
+      <section class="split-feature" id="casa">
+        <div>
+          <span>Casa fafa</span>
+          <h2>Rotina mais prática, prateleira mais cheia</h2>
+          <p>Uma seleção de limpeza, organização, conforto e pequenos eletros com visual direto para comparar rápido.</p>
+          <a class="secondary-link" href="#ofertas">Ver seleção de casa</a>
+        </div>
+        <div class="feature-gallery">
+          <img src="https://m.media-amazon.com/images/I/71SnHLZ+XjL._AC_SY200_.jpg" alt="Pilhas recarregáveis" />
+          <img src="https://m.media-amazon.com/images/I/71M8mqH9RrL._AC_SY200_.jpg" alt="Secante para lava louças" />
+          <img src="https://m.media-amazon.com/images/I/31RDw6Caq9L._AC_SY200_.jpg" alt="Aspirador vertical" />
+        </div>
+      </section>
+    </main>
+
+    <aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
+      <div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <div class="cart-header">
+          <h2 id="cart-title">Carrinho fafa</h2>
+          <button type="button" id="close-cart" aria-label="Fechar carrinho"><i data-lucide="x"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+          <div>
+            <span>Total</span>
+            <strong id="cart-total">R$ 0,00</strong>
+          </div>
+          <button type="button">Finalizar compra</button>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="auth-drawer" id="auth-drawer" aria-hidden="true">
+      <div class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <div class="cart-header">
+          <h2 id="auth-title">Entrar na fafa</h2>
+          <button type="button" id="close-auth" aria-label="Fechar login"><i data-lucide="x"></i></button>
+        </div>
+        <div class="auth-content">
+          <div class="auth-user" id="auth-user"></div>
+          <p id="google-login-status">
+            Configure seu Client ID do Google para ativar o login real nesta página.
+          </p>
+          <div id="google-login-button"></div>
+          <button class="logout-button" id="logout-button" type="button">Sair da conta</button>
+        </div>
+      </div>
+    </aside>
+
+    <footer class="site-footer" id="atendimento">
+      <button type="button" id="back-top">Voltar ao topo</button>
+      <div class="footer-grid">
+        <div>
+          <h2>fafa</h2>
+          <p>Marketplace experimental inspirado em grandes vitrines de varejo, feito para ser leve, responsivo e fácil de editar.</p>
+        </div>
+        <nav aria-label="Rodapé">
+          <a href="#ofertas">Ofertas</a>
+          <a href="#eletronicos">Eletrônicos</a>
+          <a href="#casa">Casa</a>
+          <a href="#livros">Livros</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
